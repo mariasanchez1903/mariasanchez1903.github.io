@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portafolio de María Fernanda Sánchez Munevar, desarrolladora Full Stack con React, Node.js, TypeScript y AWS.">
+<meta name="theme-color" content="#2540E8">
+<title>María Fernanda Sánchez | Desarrolladora Full Stack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: barra lateral fija con identidad y contacto (escritorio), contenido en columna única; en móvil todo apilado. */
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --fg:#121A24; --muted:#56637A; --line:#D9DFE7;
+  --accent:#2540E8; --accent-soft:#E3E8FE; --accent-fg:#FFFFFF;
+  --f-display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E131B; --surface:#161D28; --fg:#E8EDF4; --muted:#93A0B5; --line:#273142;
+  --accent:#8FA2FF; --accent-soft:#1E2850; --accent-fg:#0E131B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E131B; --surface:#161D28; --fg:#E8EDF4; --muted:#93A0B5; --line:#273142;
+  --accent:#8FA2FF; --accent-soft:#1E2850; --accent-fg:#0E131B; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--f-body);
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;padding-block:48px 72px}
+aside{position:sticky;top:48px;align-self:start;display:flex;flex-direction:column;gap:24px;min-width:0}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(2rem,4vw,2.6rem)/1.05 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.role{font:500 18px/1.3 var(--f-display);color:var(--accent);margin:10px 0 0}
+.avail{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13px}
+.avail i{width:8px;height:8px;border-radius:50%;background:#1F9D63;display:block}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{color:var(--muted);padding:6px 0;font-size:14px;display:flex;gap:10px;align-items:center}
+nav a::before{content:"";width:14px;height:1px;background:var(--line);transition:width .2s,background .2s}
+nav a:hover,nav a.on{color:var(--fg);text-decoration:none}
+nav a:hover::before,nav a.on::before{width:28px;background:var(--accent)}
+.contact{display:flex;flex-direction:column;gap:8px;font-size:14px;overflow-wrap:anywhere}
+.contact b{font-weight:500;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:500 13px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px}
+.cta:hover{text-decoration:none;opacity:.9}
+
+main{display:flex;flex-direction:column;gap:72px;min-width:0}
+section{scroll-margin-top:32px;min-width:0}
+h2{font:700 13px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 24px;display:flex;align-items:center;gap:14px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.lead{font:500 clamp(1.3rem,2.6vw,1.7rem)/1.4 var(--f-display);letter-spacing:-.01em;margin:0 0 20px;text-wrap:pretty}
+.lead em{font-style:normal;color:var(--accent)}
+.prose p{margin:0 0 14px;max-width:65ch;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:28px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fact strong{display:block;font:700 1.5rem/1.1 var(--f-display)}
+.fact span{font-size:13px;color:var(--muted)}
+
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 28px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.when{font:400 12px/1.6 var(--f-mono);color:var(--muted);letter-spacing:.03em}
+.job h3{font:700 1.2rem/1.25 var(--f-display);margin:0}
+.org{color:var(--muted);font-size:14px;margin:2px 0 14px}
+.job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+.job li::marker{color:var(--accent)}
+.job.main{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:12px}
+.tag{display:inline-block;font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:3px 8px;border-radius:5px;margin-left:8px;vertical-align:2px}
+
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grp h3{margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.grp.hl{border-color:var(--accent)}
+.grp.hl .chip{background:var(--accent-soft);border-color:transparent}
+
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font:700 1.05rem/1.3 var(--f-display);margin:0 0 4px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.lang{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lang:last-child{border:0}
+.lang span:last-child{color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.how .card h3{display:flex;gap:8px;align-items:baseline}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:13px}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:32px 56px}
+  aside{position:static}
+  nav{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+  nav a::before{display:none}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .job.main{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <aside>
+    <div>
+      <div class="mono" id="kicker"></div>
+      <h1>María Fernanda<br>Sánchez Munevar</h1>
+      <p class="role" id="role"></p>
+    </div>
+    <span class="avail"><i></i><span id="avail"></span></span>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <div class="contact">
+      <div><b id="l-mail"></b><a href="mailto:fercha190396@gmail.com">fercha190396@gmail.com</a></div>
+      <div><b id="l-tel"></b>+57 320 913 3716</div>
+      <div><b>LinkedIn</b><a href="https://linkedin.com/in/maría-fernanda-sánchez-munevar" target="_blank" rel="noopener">linkedin.com/in/maría-fernanda-sánchez-munevar</a></div>
+      <div><b id="l-loc"></b>Bogotá, Colombia</div>
+    </div>
+    <div class="tools">
+      <button id="b-es" aria-pressed="true">ES</button>
+      <button id="b-en" aria-pressed="false">EN</button>
+      <button id="b-th" aria-label="Tema"></button>
+    </div>
+  </aside>
+
+  <main>
+    <section id="perfil">
+      <h2 id="h-perfil"></h2>
+      <p class="lead" id="lead"></p>
+      <div class="prose" id="prose"></div>
+      <div class="facts" id="facts"></div>
+    </section>
+    <section id="experiencia"><h2 id="h-exp"></h2><div id="jobs"></div></section>
+    <section id="stack"><h2 id="h-stack"></h2><div class="stack" id="stackgrid"></div></section>
+    <section id="forma"><h2 id="h-how"></h2><div class="how" id="how"></div></section>
+    <section id="formacion">
+      <h2 id="h-edu"></h2>
+      <div class="cols">
+        <div class="card"><h3 id="deg"></h3><p>Universidad Pedagógica y Tecnológica de Colombia (UPTC)</p></div>
+        <div class="card"><h3 id="h-lang"></h3>
+          <div class="lang"><span id="la1"></span><span id="lv1"></span></div>
+          <div class="lang"><span id="la2"></span><span id="lv2"></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="contacto">
+      <h2 id="h-contact"></h2>
+      <p class="lead" id="clead"></p>
+      <a class="cta" href="mailto:fercha190396@gmail.com" id="cta"></a>
+      <p class="mono" style="margin-top:16px;text-transform:none;letter-spacing:.02em">fercha190396@gmail.com · +57 320 913 3716</p>
+    </section>
+    <footer id="foot"></footer>
+  </main>
+</div>
+
+<script>
+var D = {
+es:{
+ kicker:"Portafolio profesional", role:"Desarrolladora Full Stack", avail:"Abierta a nuevas oportunidades",
+ lm:"Correo", lt:"Teléfono", ll:"Ubicación",
+ nav:[["perfil","Perfil"],["experiencia","Experiencia"],["stack","Stack técnico"],["forma","Cómo trabajo"],["formacion","Formación"],["contacto","Contacto"]],
+ hperfil:"Perfil", hexp:"Experiencia profesional", hstack:"Stack técnico", hhow:"Cómo trabajo", hedu:"Formación e idiomas", hcontact:"Contacto",
+ lead:"Ingeniera de Sistemas y Computación con 4 años construyendo <em>aplicaciones web con React, Node.js y TypeScript sobre AWS</em>.",
+ prose:["En mi experiencia más reciente participé en una plataforma P2P de tokenización de activos, desarrollando microservicios bajo Clean Architecture y funciones serverless con Lambda, DynamoDB, SQS, S3 y Cognito.","Trabajo en equipos ágiles junto a diseñadores y stakeholders, con atención a la calidad del código, las pruebas y la experiencia de usuario. Uso Claude como agente de IA en mi flujo de desarrollo."],
+ facts:[["4 años","de experiencia"],["React · Node","TypeScript"],["AWS","serverless"],["B1","inglés"]],
+ jobs:[
+  {t:"Desarrolladora Full Stack",o:"Gestión de Seguridad Electrónica S.A. · Tunja, Colombia",d:"12/2025 – 11/2026",tag:"Más reciente",main:1,b:[
+   "Participé desde etapas iniciales en el desarrollo de una plataforma P2P de tokenización de activos, construyendo funciones serverless en AWS Lambda con DynamoDB, SQS y S3.",
+   "Diseñé e implementé microservicios en Node.js y TypeScript bajo principios de Clean Architecture, integrados con DynamoDB y AWS Cognito, con validación en Joi y pruebas unitarias en Jest. Realicé además ajustes en otros microservicios de la plataforma.",
+   "Implementé autenticación y autorización con JWT y AWS Cognito en flujos OAuth 2.0.",
+   "Desarrollé componentes reutilizables en React sobre Material UI e implementé el manejo de estado y el consumo de APIs con RTK Query.",
+   "Aporté en decisiones de arquitectura y UX en una aplicación construida sin diseño predefinido, trabajo reconocido formalmente por el equipo directivo.",
+   "Apoyé la organización y el seguimiento de tareas del equipo de desarrollo bajo Scrum."]},
+  {t:"Desarrolladora Full Stack",o:"Gestión de Seguridad Electrónica S.A. · Tunja, Colombia",d:"12/2022 – 11/2025",b:[
+   "Desarrollé aplicaciones full stack con React en el frontend y Node.js con Express en el backend.",
+   "Diseñé e implementé APIs REST con MongoDB como base de datos.",
+   "Construí componentes reutilizables en React y migré código legacy, reduciendo deuda técnica.",
+   "Implementé manejo de estado con Redux y Context API, consumo de APIs con Axios y diseños responsivos para distintos dispositivos.",
+   "Trabajé con diseñadores UI/UX y stakeholders en la entrega de funcionalidades de punta a punta."]},
+  {t:"Desarrolladora Full Stack",o:"Todo Ráquira",d:"10/2022 – 01/2023",b:[
+   "Desarrollé interfaces responsivas en React y Angular a partir de prototipos propios en Figma.",
+   "Construí una API REST en Node.js integrada con lógica en Java y Python, y diseñé la base de datos en MySQL.",
+   "Gestioné estado, formularios y estilos con Redux, Formik y Styled Components."]},
+  {t:"Desarrolladora WordPress",o:"Todo Ráquira",d:"05/2020 – 08/2020",b:[
+   "Creé y publiqué el sitio web informativo de la empresa en WordPress, incluida la configuración del hosting, el certificado SSL y la redirección de correos."]}
+ ],
+ stack:[["Frontend",["React","Angular","Redux","RTK Query","Material UI","Formik","Styled Components"],1],
+  ["Backend",["Node.js","Express","APIs REST","Microservicios","Clean Architecture","Joi","Jest"],1],
+  ["AWS",["Lambda","DynamoDB","S3","SQS","Cognito","EC2","Arquitectura serverless"],1],
+  ["Lenguajes",["JavaScript","TypeScript","Java","Python","SQL","HTML","CSS"]],
+  ["Bases de datos",["MongoDB","DynamoDB","MySQL","Oracle","Firebase"]],
+  ["Seguridad",["OAuth 2.0","JWT","AWS Cognito"]],
+  ["Herramientas",["Git","Azure DevOps","Figma","Scrum","WordPress"]],
+  ["Inteligencia Artificial",["Claude como agente de desarrollo de software"]],
+  ["Blockchain",["Solidity y contratos inteligentes (nivel básico)"]]],
+ how:[["Calidad","Clean Architecture, validación con Joi y pruebas unitarias con Jest en los microservicios que construyo."],
+  ["Producto y UX","Participo en decisiones de arquitectura y experiencia de usuario, y prototipo interfaces en Figma antes de construirlas."],
+  ["Trabajo en equipo","Scrum, seguimiento de tareas en Azure DevOps y entrega conjunta con diseñadores UI/UX y stakeholders."],
+  ["IA en mi flujo","Uso Claude como agente de desarrollo para acelerar la construcción y revisión de software."]],
+ deg:"Ingeniería de Sistemas y Computación", hlang:"Idiomas", la1:"Español", lv1:"Nativo", la2:"Inglés", lv2:"B1 (intermedio)",
+ clead:"¿Tienes una vacante de desarrollo Full Stack? Con gusto conversamos.", cta:"Escríbeme",
+ foot:"© 2026 María Fernanda Sánchez Munevar · Bogotá, Colombia", th:["Claro","Oscuro"]
+},
+en:{
+ kicker:"Professional portfolio", role:"Full Stack Developer", avail:"Open to new opportunities",
+ lm:"Email", lt:"Phone", ll:"Location",
+ nav:[["perfil","Profile"],["experiencia","Experience"],["stack","Tech stack"],["forma","How I work"],["formacion","Education"],["contacto","Contact"]],
+ hperfil:"Profile", hexp:"Professional experience", hstack:"Tech stack", hhow:"How I work", hedu:"Education and languages", hcontact:"Contact",
+ lead:"Computer and Systems Engineer with 4 years building <em>web applications with React, Node.js and TypeScript on AWS</em>.",
+ prose:["In my most recent role I took part in a P2P asset tokenization platform, developing microservices under Clean Architecture and serverless functions with Lambda, DynamoDB, SQS, S3 and Cognito.","I work in agile teams alongside designers and stakeholders, focused on code quality, testing and user experience. I use Claude as an AI agent in my development workflow."],
+ facts:[["4 years","of experience"],["React · Node","TypeScript"],["AWS","serverless"],["B1","English"]],
+ jobs:[
+  {t:"Full Stack Developer",o:"Gestión de Seguridad Electrónica S.A. · Tunja, Colombia",d:"12/2025 – 11/2026",tag:"Most recent",main:1,b:[
+   "Took part from the early stages in building a P2P asset tokenization platform, developing serverless functions on AWS Lambda with DynamoDB, SQS and S3.",
+   "Designed and implemented Node.js and TypeScript microservices following Clean Architecture, integrated with DynamoDB and AWS Cognito, with Joi validation and Jest unit tests. Also made adjustments to other platform microservices.",
+   "Implemented authentication and authorization with JWT and AWS Cognito in OAuth 2.0 flows.",
+   "Built reusable React components on Material UI and implemented state management and API consumption with RTK Query.",
+   "Contributed to architecture and UX decisions in an application built without a predefined design, work formally recognized by the leadership team.",
+   "Supported task organization and tracking for the development team under Scrum."]},
+  {t:"Full Stack Developer",o:"Gestión de Seguridad Electrónica S.A. · Tunja, Colombia",d:"12/2022 – 11/2025",b:[
+   "Built full stack applications with React on the frontend and Node.js with Express on the backend.",
+   "Designed and implemented REST APIs with MongoDB as the database.",
+   "Built reusable React components and migrated legacy code, reducing technical debt.",
+   "Implemented state management with Redux and Context API, API consumption with Axios and responsive layouts for different devices.",
+   "Worked with UI/UX designers and stakeholders to deliver features end to end."]},
+  {t:"Full Stack Developer",o:"Todo Ráquira",d:"10/2022 – 01/2023",b:[
+   "Built responsive interfaces in React and Angular from my own Figma prototypes.",
+   "Built a Node.js REST API integrated with Java and Python logic, and designed the MySQL database.",
+   "Managed state, forms and styles with Redux, Formik and Styled Components."]},
+  {t:"WordPress Developer",o:"Todo Ráquira",d:"05/2020 – 08/2020",b:[
+   "Created and published the company's informational website on WordPress, including hosting setup, SSL certificate and email redirection."]}
+ ],
+ stack:[["Frontend",["React","Angular","Redux","RTK Query","Material UI","Formik","Styled Components"],1],
+  ["Backend",["Node.js","Express","REST APIs","Microservices","Clean Architecture","Joi","Jest"],1],
+  ["AWS",["Lambda","DynamoDB","S3","SQS","Cognito","EC2","Serverless architecture"],1],
+  ["Languages",["JavaScript","TypeScript","Java","Python","SQL","HTML","CSS"]],
+  ["Databases",["MongoDB","DynamoDB","MySQL","Oracle","Firebase"]],
+  ["Security",["OAuth 2.0","JWT","AWS Cognito"]],
+  ["Tools",["Git","Azure DevOps","Figma","Scrum","WordPress"]],
+  ["Artificial Intelligence",["Claude as a software development agent"]],
+  ["Blockchain",["Solidity and smart contracts (basic level)"]]],
+ how:[["Quality","Clean Architecture, Joi validation and Jest unit tests in the microservices I build."],
+  ["Product and UX","I take part in architecture and user experience decisions, and prototype interfaces in Figma before building them."],
+  ["Teamwork","Scrum, task tracking in Azure DevOps and joint delivery with UI/UX designers and stakeholders."],
+  ["AI in my workflow","I use Claude as a development agent to speed up building and reviewing software."]],
+ deg:"Computer and Systems Engineering", hlang:"Languages", la1:"Spanish", lv1:"Native", la2:"English", lv2:"B1 (intermediate)",
+ clead:"Hiring for a Full Stack role? I would be glad to talk.", cta:"Get in touch",
+ foot:"© 2026 María Fernanda Sánchez Munevar · Bogotá, Colombia", th:["Light","Dark"]
+}};
+var lang="es", $=function(i){return document.getElementById(i)};
+function set(id,v,h){var e=$(id); if(e) e[h?"innerHTML":"textContent"]=v}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+  var t=D[lang]; document.documentElement.lang=lang;
+  set("kicker",t.kicker); set("role",t.role); set("avail",t.avail);
+  set("l-mail",t.lm); set("l-tel",t.lt); set("l-loc",t.ll);
+  set("h-perfil",t.hperfil); set("h-exp",t.hexp); set("h-stack",t.hstack); set("h-how",t.hhow); set("h-edu",t.hedu); set("h-contact",t.hcontact);
+  set("lead",t.lead,1);
+  set("prose",t.prose.map(function(p){return "<p>"+esc(p)+"</p>"}).join(""),1);
+  set("facts",t.facts.map(function(f){return '<div class="fact"><strong>'+esc(f[0])+"</strong><span>"+esc(f[1])+"</span></div>"}).join(""),1);
+  set("nav",t.nav.map(function(n){return '<a href="#'+n[0]+'" data-s="'+n[0]+'">'+n[1]+"</a>"}).join(""),1);
+  set("jobs",t.jobs.map(function(j){
+    return '<article class="job'+(j.main?" main":"")+'"><div class="when">'+j.d+'</div><div><h3>'+esc(j.t)+(j.tag?'<span class="tag">'+j.tag+"</span>":"")+'</h3><p class="org">'+esc(j.o)+"</p><ul>"+j.b.map(function(b){return "<li>"+esc(b)+"</li>"}).join("")+"</ul></div></article>"}).join(""),1);
+  set("stackgrid",t.stack.map(function(g){
+    return '<div class="grp'+(g[2]?" hl":"")+'"><h3 class="mono">'+esc(g[0])+'</h3><div class="chips">'+g[1].map(function(c){return '<span class="chip">'+esc(c)+"</span>"}).join("")+"</div></div>"}).join(""),1);
+  set("how",t.how.map(function(h){return '<div class="card"><h3>'+esc(h[0])+"</h3><p>"+esc(h[1])+"</p></div>"}).join(""),1);
+  set("deg",t.deg); set("h-lang",t.hlang); set("la1",t.la1); set("lv1",t.lv1); set("la2",t.la2); set("lv2",t.lv2);
+  set("clead",t.clead); set("cta",t.cta); set("foot",t.foot);
+  $("b-es").setAttribute("aria-pressed",lang==="es"); $("b-en").setAttribute("aria-pressed",lang==="en");
+  themeLabel(); spy();
+}
+function dark(){var r=document.documentElement.getAttribute("data-theme"); return r? r==="dark" : matchMedia("(prefers-color-scheme: dark)").matches}
+function themeLabel(){ $("b-th").textContent = dark()? D[lang].th[0] : D[lang].th[1] }
+$("b-es").onclick=function(){lang="es";save();render()};
+$("b-en").onclick=function(){lang="en";save();render()};
+$("b-th").onclick=function(){document.documentElement.setAttribute("data-theme",dark()?"light":"dark");themeLabel()};
+function save(){try{localStorage.setItem("lang",lang)}catch(e){}}
+try{var s=localStorage.getItem("lang"); if(s==="en"||s==="es") lang=s; else if((navigator.language||"").slice(0,2)==="en") lang="en"}catch(e){}
+function spy(){
+  var ids=["perfil","experiencia","stack","forma","formacion","contacto"], cur=ids[0];
+  ids.forEach(function(i){var e=$(i); if(e && e.getBoundingClientRect().top<window.innerHeight*0.35) cur=i});
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-s")===cur)});
+}
+addEventListener("scroll",spy,{passive:true});
+render();
+</script>
+
+</body>
+</html>
